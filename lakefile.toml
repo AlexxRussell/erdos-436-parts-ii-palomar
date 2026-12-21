@@ -1,0 +1,22 @@
+name = "Erdos436PartsII"
+version = "0.1.0"
+defaultTargets = ["Erdos436Core", "Erdos436Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0"
+
+[[require]]
+name = "AffineElliott"
+git = "https://github.com/Vulkin-prog/affine-elliott-lean.git"
+rev = "0ab1014590b54c25ad1ccee5bb29ad43281ac785"
+
+[[lean_lib]]
+name = "Erdos436Challenge"
+
+[[lean_lib]]
+name = "Erdos436Core"
+
+[[lean_lib]]
+name = "Erdos436Solution"

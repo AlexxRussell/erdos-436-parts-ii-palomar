@@ -1,0 +1,217 @@
+version: "v0.4"
+
+project:
+  name: "Finiteness and positive natural density for three consecutive odd-power residues (Erdős Problem #436, Part (ii))"
+  description: >-
+    For every odd integer k >= 3 and every completely multiplicative function
+    f : N_{>0} -> mu_k taking values in the kth roots of unity, the set of
+    positive integers n with f(n) = f(n + 1) = f(n + 2) = 1 possesses a strictly
+    positive natural density. As a consequence via sequential compactness of
+    the multiplicative power-residue labels modulo growing primes,
+    Lambda(k, 3) = limsup_{p -> infinity} r(k, 3, p) is finite for every odd
+    k >= 3, resolving the finiteness question in Part (ii) of Erdős Problem
+    #436 (erdos_436.parts.ii). The unconditional Lean 4.37.0 proof combines a
+    Mathlib-only reduction core (Fourier decomposition, subgroup sieve, twist
+    removal, and compactness) with the three-point affine Elliott inverse
+    theorem and Dirichlet nonvanishing theorem imported from the pinned
+    affine-elliott-lean package. Part (i) was already proved by Hildebrand
+    (1991) and formalized in PALOMAR-2026-12-15-000015; Part (iii) on growth
+    rates in k remains open.
+  authors:
+    - name: "Alexander J. D. Russell"
+      github: "AlexxRussell"
+      orcid: "0009-0005-1759-4460"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander J. D. Russell"
+      github: "AlexxRussell"
+      orcid: "0009-0005-1759-4460"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A15", "11N37", "11N64"]
+
+sources:
+  - title: "Finiteness and positive natural density for three consecutive odd-power residues (Erdős Problem #436, Part (ii))"
+    authors:
+      - name: "Alexander J. D. Russell"
+        orcid: "0009-0005-1759-4460"
+    id: "https://doi.org/10.5281/zenodo.25476716"
+    type: "paper"
+    location: "https://zenodo.org/records/25476716"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: "Version 1.0.0 archival preprint (concept DOI 10.5281/zenodo.25476715) and companion repository https://github.com/AlexxRussell/erdos-436-parts-ii (release v1.0.0, commit ec0d1da18a9bead632085022d9072d4130f22c9f)."
+  - title: "Erdős Problem #436 (FormalConjectures/ErdosProblems/436.lean)"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Ronald L. Graham"
+        role: "problem-proposer"
+      - name: "D. H. Lehmer and Emma Lehmer"
+        role: "problem-proposer"
+      - name: "The Formal Conjectures Authors"
+        role: "statement-formalizer"
+    id: "https://www.erdosproblems.com/436"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/436.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "Exact definitions IsPowerResidue, r, runLimsup, local notation Lambda, and theorem erdos_436.parts.ii match FormalConjectures/ErdosProblems/436.lean (SHA-256 6fd58530b10a6802046459b635979c8b602ed20770703b1f1f86774b23e8bc97)."
+  - title: "An inverse theorem for affine correlations of multiplicative functions"
+    authors:
+      - "Brice Pouly"
+    id: "https://doi.org/10.5281/zenodo.25441937"
+    type: "paper"
+    location: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000126"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    note: "Second edition (also hexagon:2612.02133v2). Supplies AffineElliott.Registration.ordinary and helper distance lemmas via the pinned commit 0ab1014590b54c25ad1ccee5bb29ad43281ac785."
+  - title: "Announcement of Lean 4 proofs of RH and Dirichlet GRH (remark.pdf)"
+    authors:
+      - "Levent Alpöge"
+    id: "https://alpo.ge/remark.pdf"
+    type: "paper"
+    relationship: "background"
+    note: "Working with Claude (Anthropic); public announcement 20 November 2026 (SHA-256 3fc97784b71ddd44ff8aa0a177e99622a1c61b13cfa843a0989ee4a7a0cfeb8d). Its Lean 4 proof New.grh is imported transitively via AffineGRH.New.Main in the pinned affine-elliott-lean dependency."
+  - title: "Three consecutive quintic residues: Erdős Problem #436, certificate, code and Lean proofs"
+    authors:
+      - "Eldar Sufiyanov"
+    id: "https://doi.org/10.5281/zenodo.25032557"
+    type: "paper"
+    relationship: "adapts"
+    license: "MIT"
+    note: "Version 1.6.0 (10 December 2026, concept DOI 10.5281/zenodo.25016750). The M^k m +/- 1 finite-distance sieve idea is adapted in Erdos436Core.lean."
+  - title: "Three consecutive fifth-power residues and the density of multiplicative triples"
+    authors:
+      - "Yair Lavi"
+    id: "hexagon:2612.03140v1"
+    type: "paper"
+    relationship: "adapts"
+    license: "CC-BY-4.0"
+    note: "17 December 2026. The finite-distance subgroup sieve and triple-indicator structure are adapted in Erdos436Core.lean."
+  - title: "On Elliott's conjecture and applications"
+    authors:
+      - "Oleksiy Klurman"
+      - "Alexander P. Mangerel"
+      - "Joni Teräväinen"
+    id: "https://arxiv.org/abs/2304.05344v2"
+    type: "paper"
+    location: "Lemma 5.1"
+    relationship: "background"
+    note: "Background reference for the Vinogradov-Korobov twist-removal alternative discussed in the accompanying paper."
+  - title: "On consecutive kth power residues. II"
+    authors:
+      - "Adolf Hildebrand"
+    id: "https://doi.org/10.1307/mmj/1029004331"
+    type: "paper"
+    relationship: "background"
+    note: "Prior resolution of Part (i), Lambda(k, 2) < infinity for all k >= 2."
+  - title: "Machine proof of a theorem on cubic residues"
+    authors:
+      - "D. H. Lehmer"
+      - "Emma Lehmer"
+      - "W. H. Mills"
+      - "J. L. Selfridge"
+    id: "https://doi.org/10.1090/S0025-5718-1962-0162379-2"
+    type: "paper"
+    relationship: "background"
+    note: "Prior exact determination Lambda(3, 3) = 23532."
+  - title: "Characters With Preassigned Values"
+    authors:
+      - "W. H. Mills"
+    id: "https://doi.org/10.4153/CJM-1963-019-3"
+    type: "paper"
+    relationship: "background"
+    note: "Canadian Journal of Mathematics 15 (1963), 169-171, Theorem 3; cited in the paper's quintic lower-bound remark (not required in the Lean finiteness proof)."
+
+related_formalizations:
+  - id: "https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785"
+    relationship: "builds-on"
+    note: "Direct Lake dependency supplying AffineElliott.Registration.ordinary, distance/twist lemmas, and AffineGRH.New.Main (New.grh). Registered as PALOMAR-2026-12-19-000126."
+  - id: "https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/ed8973cdab5372e520a9be0f301d96791eddc615"
+    relationship: "builds-on"
+    note: "Upstream source of the Dirichlet nonvanishing proof New.grh ported into affine-elliott-lean."
+  - id: "https://github.com/plasma-ai/erdos/tree/da4fcd29c885f37e5932ad6d298a83342fae2269"
+    relationship: "other"
+    note: "Conditional reduction architecture (log-Elliott, bounded-distance subgroup, twist removal, and Fourier decomposition) credited in the accompanying paper."
+  - id: "https://github.com/ChironTheCentaur/formal-conjectures-proofs/tree/7d4eaab86231d7713825c2097e1280beb2075930"
+    relationship: "other"
+    note: "Registered as PALOMAR-2026-12-15-000015; formalizes Erdos436.erdos_436.parts.i and solved variants (two_two, three_two, even_three, ge_four), not parts.ii."
+
+status:
+  scope: >-
+    Unconditionally proves Erdos436.erdos_436_positive_natural_density and
+    Erdos436.erdos_436.parts.ii (Lambda(k, 3) < infinity for all odd k >= 3).
+    Does not claim Part (i) (already proved by Hildebrand 1991 and formalized
+    at PALOMAR-2026-12-15-000015) and leaves Part (iii) (growth rate in k) open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - "Erdos436.erdos_436.parts.ii"
+    - "Erdos436.erdos_436_positive_natural_density"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Orchestrator 4.0 (Codex, Claude Code, Antigravity)"
+      models: ["OpenAI GPT-6", "Anthropic Claude", "Google Gemini"]
+      tool_setup: "Lean 4.37.0 with Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a and affine-elliott-lean 0ab1014590b54c25ad1ccee5bb29ad43281ac785."
+      prompting_notes: >-
+        Multi-agent discovery, Lean 4 formalization, build scripting, and
+        adversarial review directed by Alexander J. D. Russell. All main
+        theorems are machine-checked by Lean's kernel with standard axioms only.
+  spend_usd: "subscription-based"
+  notes: >-
+    The author directed problem selection, literature verification,
+    orchestration, and publication audits. LLM workflows assisted with proof
+    drafting, Lean 4 formalization, packaging, and blinded review; no step of
+    the proved theorems relies on unverified AI prose.
+
+fidelity:
+  divergences: >-
+    Exact definitional and statement match to Erdos436.erdos_436.parts.ii in
+    FormalConjectures/ErdosProblems/436.lean (SHA-256
+    6fd58530b10a6802046459b635979c8b602ed20770703b1f1f86774b23e8bc97). Also
+    exposes the stronger positive-natural-density theorem
+    Erdos436.erdos_436_positive_natural_density. Omits parts.i, solved
+    variants, and open parts.iii.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Fable 5.2 (zero-tool blinded mathematical audit)"
+  notes: >-
+    The underlying non-module Lean 4.37.0 proof (Erdos436Core.lean +
+    Erdos436PartsII.lean) compiled end-to-end with unmodified stock Lean
+    4.37.0 (including ElliottSolution, 27,480 jobs, and transitive
+    leanchecker --fresh -v Erdos436PartsII, rc=0, 4,845.07s) using strictly
+    [propext, Classical.choice, Quot.sound]; the written proof passed a
+    zero-tool blinded Claude Fable 5.2 audit (ACCEPT). This Palomar
+    repository repackages those files into Lean 4.37.0 module mode alongside
+    Erdos436Challenge.lean and was checked statically on the authoring host
+    (where Lean 4.37.0 is not installed); full lake build, lake comparator,
+    and independent kernel replay run in Palomar's verifier. No independent
+    human review or registry acceptance is claimed.
+
+alignment:
+  namespace: "Erdos436"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/436.lean, erdos_436.parts.ii"
+      lean: "Erdos436.erdos_436.parts.ii"
+      module: "Erdos436Solution"
+      status: "proved"
+      note: "Exact match to Forall k >= 3, Odd k -> runLimsup k 3 < top."
+    - source: "Archival preprint 10.5281/zenodo.25476716, Theorem 1 (positive natural density)"
+      lean: "Erdos436.erdos_436_positive_natural_density"
+      module: "Erdos436Solution"
+      status: "proved"
+      note: "Strict positive natural density of {n >= 1 : f(n) = f(n+1) = f(n+2) = 1} for every odd k >= 3 and completely multiplicative f : N_{>0} -> mu_k."
+
+acknowledgements: >-
+  Credits Brice Pouly (Vulkin-prog/affine-elliott-lean, PALOMAR-2026-12-19-000126),
+  Levent Alpöge and Anthropic (New.grh via binary-goldbach-chowla), The Formal
+  Conjectures Authors, plasma-ai/erdos, Eldar Sufiyanov, Yair Lavi, O. Klurman,
+  A. P. Mangerel, J. Teräväinen, A. Hildebrand, D. H. Lehmer, Emma Lehmer,
+  W. H. Mills, J. L. Selfridge, and the Mathlib community.

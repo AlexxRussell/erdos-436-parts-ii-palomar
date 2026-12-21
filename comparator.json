@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Erdos436Challenge",
+  "solution_module": "Erdos436Solution",
+  "theorem_names": [
+    "Erdos436.erdos_436.parts.ii",
+    "Erdos436.erdos_436_positive_natural_density"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
